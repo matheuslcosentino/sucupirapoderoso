@@ -39,6 +39,6 @@ Alguns posts citam "colágeno tipo 2", mas o rótulo mostra só sucupira, cálci
 
 1. Abra a loja na Nuvemshop (tirar a senha de "loja em construção"). Enquanto ela estiver fechada, o link de checkout cai na página de senha.
 2. Confira se as formas de pagamento da Nuvemshop batem com `payment` (cartão em até 12x, débito e PIX) e se o desconto da Black Friday está configurado lá.
-3. Troque `https://SEU-DOMINIO.com.br` pelo domínio real em `index.html`, `robots.txt` e `sitemap.xml`. No `index.html`, descomente também as linhas `canonical` e `og:url`.
+3. Domínio atual: `https://sucupirapoderoso.vercel.app`. Se mudar, troque em `index.html` (meta tags e JSON-LD), `robots.txt` e `sitemap.xml`. A imagem de prévia do WhatsApp (`assets/img/og-image.jpg`) usa esse endereço.
 
 Envie tudo para a hospedagem, exceto `_originais/` e `.claude/`.
