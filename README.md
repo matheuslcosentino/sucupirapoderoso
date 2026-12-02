@@ -19,13 +19,21 @@ Tudo fica em `assets/js/config.js`:
 
 - **`checkout.url`:** link de checkout da Nuvemshop, usado em todos os botões "Comprar agora". Se ficar vazio, os botões passam a abrir o WhatsApp com uma mensagem pronta.
 - **`promo`:** faixa da Black Friday com contagem regressiva. Ela aparece só entre `start` e `end` e some sozinha depois.
-- Também ficam lá: WhatsApp de atendimento, dados do rótulo, formas de pagamento, envio, depoimento e FAQ.
+- **`benefits`:** os 6 cards de benefícios. Eles falam do produto e da rotina, sem prometer tratamento ou cura.
+- **`feedbacks`:** mensagens de clientes (primeiro nome, cidade, texto e foto opcional). Para incluir um novo, recorte a foto sem etiqueta de envio nem foto de perfil e salve em `assets/img/clientes/`.
+- Também ficam lá: WhatsApp de atendimento, dados do rótulo, formas de pagamento, envio e FAQ.
+
+A faixa vermelha abaixo do topo roda sempre, como letreiro, até para quem desligou as animações no sistema, e pausa ao passar o mouse.
 
 O WhatsApp fica só como canal de dúvidas: botão verde flutuante no canto da tela, botão no FAQ e link no rodapé.
 
 ## Fontes (conferidas em 02/12/2026)
 
 - **Instagram @sucupirapoderoso:** bio, WhatsApp (47) 99751-8673, rótulo (30 cápsulas de 500 mg; sucupira, cálcio e canela-de-velho), modo de uso, formas de pagamento, envio pelos Correios, promoção de Black Friday, depoimento de cliente e as imagens do produto.
+
+## Feedbacks
+
+Os prints originais do WhatsApp ficam em `_originais/feedbacks/` (não sobem para o site). No site aparecem só o primeiro nome e a cidade. Fotos com etiqueta dos Correios (endereço) não foram usadas.
 
 ## O que ficou de fora de propósito
 

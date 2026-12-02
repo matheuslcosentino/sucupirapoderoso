@@ -53,15 +53,22 @@
   var pay = $('[data-render="payment"]');
   if (pay) pay.innerHTML = C.payment.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '<li>Correios para todo o Brasil</li>';
 
-  /* ---------- depoimento ---------- */
-  var T = C.testimonial, tSec = $('[data-testimonial]');
-  if (tSec) {
-    if (!T || !T.enabled) tSec.remove();
-    else {
-      $('[data-quote-text]').textContent = '“' + T.text + '”';
-      $('[data-quote-author]').textContent = T.author;
-      $('[data-quote-city]').textContent = T.city;
-    }
+  /* ---------- benefícios ---------- */
+  var ben = $('[data-render="benefits"]');
+  if (ben) ben.innerHTML = (C.benefits || []).map(function (b) {
+    return '<li data-anim><span class="benefits__icon"><svg aria-hidden="true"><use href="#i-' + esc(b.icon) + '"/></svg></span><h3>' + esc(b.title) + '</h3><p>' + esc(b.text) + '</p></li>';
+  }).join('');
+
+  /* ---------- feedbacks ---------- */
+  var F = C.feedbacks, fSec = $('[data-feedbacks]'), feed = $('[data-render="feedbacks"]');
+  if (fSec) {
+    if (!F || !F.enabled || !F.items.length) fSec.remove();
+    else feed.innerHTML = F.items.map(function (f) {
+      var pic = f.photo ? '<picture class="fb__photo"><source srcset="' + esc(f.photo) + '.webp" type="image/webp"><img src="' + esc(f.photo) + '.jpg" alt="' + esc(f.alt || '') + '" loading="lazy" decoding="async"></picture>' : '';
+      return '<figure class="fb' + (f.photo ? ' fb--photo' : '') + '" data-anim>' + pic +
+        '<blockquote class="fb__bubble"><p>' + esc(f.text) + '</p></blockquote>' +
+        '<figcaption><span class="fb__avatar" aria-hidden="true">' + esc(f.name.charAt(0)) + '</span><span><b>' + esc(f.name) + '</b>' + esc(f.city) + '</span><span class="fb__check" aria-label="Pedido entregue">✓✓</span></figcaption></figure>';
+    }).join('');
   }
 
   /* ---------- FAQ + JSON-LD ---------- */
@@ -156,10 +163,6 @@
     gsap.to(s, { yPercent: -60 - i * 35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
   });
   gsap.to('.arch img', { yPercent: 8, scale: 1.06, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-
-  // faixa rolando
-  var track = $('[data-marquee]');
-  if (track) gsap.to(track, { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
 
   // revelações
   ScrollTrigger.batch('[data-anim]', {

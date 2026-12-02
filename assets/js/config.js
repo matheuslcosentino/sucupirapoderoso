@@ -51,12 +51,30 @@ window.SITE_CONFIG = {
     endLabel: 'até 04/12',
   },
 
-  // Post "Feedback de cliente" (trechos literais; […] marca os cortes)
-  testimonial: {
+  // Benefícios: falam do produto e da rotina, sem prometer cura ou tratamento de doença.
+  benefits: [
+    { icon: 'bone', title: 'Cálcio para ossos e dentes', text: 'O cálcio auxilia na formação e na manutenção de ossos e dentes.' },
+    { icon: 'leaf', title: 'Tradição do cerrado', text: 'Sucupira e canela-de-velho, ingredientes usados há gerações na tradição popular brasileira.' },
+    { icon: 'pill', title: 'Só 1 cápsula por dia', text: 'Fácil de encaixar na rotina: uma cápsula, de preferência antes de dormir.' },
+    { icon: 'cup', title: 'Sem preparar chá', text: 'Nada de ferver semente ou fazer garrafada. Está tudo pronto na cápsula.' },
+    { icon: 'calendar', title: 'Um mês por frasco', text: '30 cápsulas de 500 mg em cada frasco, o suficiente para 30 dias.' },
+    { icon: 'box', title: 'Chega rápido e lacrado', text: 'Enviado pelos Correios para todo o Brasil, em embalagem lacrada.' },
+  ],
+
+  // Mensagens que clientes mandaram no WhatsApp ao receber o pedido.
+  // Só primeiro nome e cidade; fotos recortadas sem etiqueta de envio nem foto de perfil.
+  // Originais em _originais/feedbacks/.
+  feedbacks: {
     enabled: true,
-    text: 'Comecei a tomar a Sucupira Composta por indicação de uma amiga e foi a melhor escolha! […] É um produto natural, de qualidade […]. Super recomendo para quem busca qualidade de vida!',
-    author: 'L.F.',
-    city: 'Florianópolis / SC',
+    items: [
+      { name: 'Mery', city: 'São Bento do Sul/SC', text: 'Acabei de receber a encomenda, veio tudo certinho, embalagem bem lacrada e obrigado pela rapidez de entrega. Com certeza vou continuar indicando para mais pessoas. Muito obrigado e gratidão 🙏', photo: 'assets/img/clientes/mery', alt: 'Caixa com oito frascos de Sucupira Composta recebida pela cliente' },
+      { name: 'Jessica', city: 'Cascavel/PR', text: 'Chegou!', photo: 'assets/img/clientes/jessica', alt: 'Cliente segurando o frasco de Sucupira Composta que recebeu' },
+      { name: 'Eliziana', city: 'São Bento do Sul/SC', text: 'Encomenda recebida com sucesso... Mais uma vez, meu muito muito obrigada...' },
+      { name: 'Elis Regina', city: 'Lages/SC', text: 'Já recebemos. Eu já tomei um comprimido.', photo: 'assets/img/clientes/elis', alt: 'Frasco de Sucupira Composta dentro da caixa de envio' },
+      { name: 'Juliana', city: 'São José/SC', text: 'Chegou certinho.' },
+      { name: 'Ademir', city: 'Campo Mourão/PR', text: '👍🙏', photo: 'assets/img/clientes/ademir', alt: 'Dois frascos de Sucupira Composta recebidos pelo cliente' },
+      { name: 'L.F.', city: 'Florianópolis/SC', text: 'Comecei a tomar a Sucupira Composta por indicação de uma amiga e foi a melhor escolha! […] É um produto natural, de qualidade […]. Super recomendo!' },
+    ],
   },
 
   faq: [

@@ -119,8 +119,11 @@ em { font-style: italic; }
 
 /* ---------- marquee ---------- */
 .marquee { overflow: hidden; background: var(--red); color: #fff; padding: 1rem 0; border-block: 3px solid var(--gold); }
-.marquee__track { display: flex; align-items: center; gap: 1.6rem; width: max-content; font: 700 clamp(1.1rem, 2vw, 1.5rem)/1 var(--serif); font-style: italic; white-space: nowrap; }
+.marquee__track { display: flex; align-items: center; width: max-content; font: 700 clamp(1.1rem, 2vw, 1.5rem)/1 var(--serif); font-style: italic; white-space: nowrap; animation: marquee 38s linear infinite; will-change: transform; }
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee__track > * { flex: none; margin-right: 1.6rem; }
 .marquee__track i { width: 10px; height: 13px; border-radius: 50%; background: var(--gold); }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* ---------- seções ---------- */
 .section { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
@@ -182,13 +185,31 @@ em { font-style: italic; }
 .paylist { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
 .paylist li { padding: .3rem .8rem; border-radius: 999px; background: rgba(255, 255, 255, .12); font-size: .86rem; font-weight: 700; }
 
-/* depoimento */
-.quote { max-width: 860px; text-align: center; }
-.quote__stars { color: var(--gold-2); font-size: 1.5rem; letter-spacing: .3em; }
-.quote blockquote { margin: 1.4rem 0 0; }
-.quote blockquote p { font: 500 clamp(1.5rem, 3vw, 2.3rem)/1.3 var(--serif); font-style: italic; }
-.quote blockquote footer { margin-top: 1.4rem; color: var(--gold-2); font-weight: 700; }
-.quote__note { margin-top: 1.6rem; color: rgba(255, 255, 255, .6); font-size: .88rem; }
+/* benefícios */
+.benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.benefits li { position: relative; padding: 1.8rem 1.6rem; border-radius: var(--r-lg); background: #fff; box-shadow: 0 1px 0 var(--line); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.benefits li:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.benefits__icon { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 1.2rem; border-radius: 18px; background: var(--cream); color: var(--red); }
+.benefits li:nth-child(even) .benefits__icon { background: var(--green); color: var(--gold-2); }
+.benefits__icon svg { width: 28px; height: 28px; }
+.benefits h3 { font-size: 1.35rem; }
+.benefits p { margin-top: .5rem; color: var(--muted); font-size: 1rem; }
+.benefits__note { margin-top: 1.8rem; text-align: center; color: var(--muted); font-size: .86rem; }
+
+/* feedbacks (estilo conversa de WhatsApp) */
+.section--red .title em { color: var(--gold-2); }
+.section--red .sub { color: rgba(255, 255, 255, .72); }
+.feed { columns: 3 300px; column-gap: 18px; }
+.fb { break-inside: avoid; margin: 0 0 18px; padding: 10px; border-radius: 22px; background: #efe7da; color: var(--ink); box-shadow: 0 20px 40px -24px rgba(0, 0, 0, .6); }
+.fb__photo img { width: 100%; height: auto; border-radius: 14px; }
+.fb__bubble { position: relative; margin: 10px 0 0; padding: .8rem 1rem; border-radius: 4px 16px 16px 16px; background: #fff; font-size: 1.02rem; line-height: 1.5; }
+.fb:not(.fb--photo) .fb__bubble { margin-top: 0; font: 500 1.2rem/1.45 var(--serif); }
+.fb__bubble::before { content: ''; position: absolute; left: -7px; top: 0; border: 8px solid transparent; border-top-color: #fff; border-right-color: #fff; border-width: 0 8px 10px 0; }
+.fb figcaption { display: flex; align-items: center; gap: .7rem; padding: .8rem .4rem .3rem; font-size: .86rem; color: var(--muted); }
+.fb figcaption b { display: block; color: var(--ink); font-size: .98rem; }
+.fb__avatar { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--red); color: var(--gold-2); font: 700 1rem/1 var(--serif); }
+.fb__check { margin-left: auto; color: #34b7f1; font-weight: 800; letter-spacing: -.2em; padding-right: .3em; }
+.feed__note { margin-top: 1rem; text-align: center; color: rgba(255, 255, 255, .6); font-size: .86rem; }
 
 /* faq */
 .faq-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
@@ -252,6 +273,7 @@ em { font-style: italic; }
   .hero__visual { width: min(100%, 420px); margin-top: 1rem; }
   .faq-wrap .head { position: static; }
   .ingredients { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
+  .benefits { grid-template-columns: 1fr 1fr; }
   .steps { grid-template-columns: 1fr 1fr; }
   .buybox { flex-direction: column; align-items: flex-start; }
 }
@@ -271,6 +293,7 @@ em { font-style: italic; }
   .badge-pill { right: -4px; }
   .facts b { font-size: 1.6rem; }
   .steps { grid-template-columns: 1fr; }
+  .benefits { grid-template-columns: 1fr; }
   .buybox .btn { width: 100%; }
   .faq details p { padding-right: 0; }
   .use__icon { width: 56px; height: 56px; }
@@ -280,4 +303,6 @@ em { font-style: italic; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:not(.force-motion) *, html:not(.force-motion) *::before, html:not(.force-motion) *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  /* o letreiro continua rodando devagar; pausa ao passar o mouse */
+  html:not(.force-motion) .marquee__track { animation-duration: 38s !important; }
 }
