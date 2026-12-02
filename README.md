@@ -1,0 +1,44 @@
+# Sucupira Poderoso Natural — Landing page
+
+Site estático (HTML + CSS + JS, sem build) para vender a Sucupira Composta online, com o checkout da Nuvemshop.
+Bibliotecas via CDN: GSAP 3.13 + ScrollTrigger e Lenis 1.3.
+
+## Visualizar
+
+Dê dois cliques em `index.html`, ou rode o comando abaixo e acesse `http://localhost:5560`.
+
+```bash
+python -m http.server 5560
+```
+
+Para ver com animações num PC que está com "efeitos de animação" desligados, use `index.html?animacoes=on`.
+
+## Editar
+
+Tudo fica em `assets/js/config.js`:
+
+- **`checkout.url`:** link de checkout da Nuvemshop, usado em todos os botões "Comprar agora". Se ficar vazio, os botões passam a abrir o WhatsApp com uma mensagem pronta.
+- **`promo`:** faixa da Black Friday com contagem regressiva. Ela aparece só entre `start` e `end` e some sozinha depois.
+- Também ficam lá: WhatsApp de atendimento, dados do rótulo, formas de pagamento, envio, depoimento e FAQ.
+
+O WhatsApp fica só como canal de dúvidas: botão verde flutuante no canto da tela, botão no FAQ e link no rodapé.
+
+## Fontes (conferidas em 02/12/2026)
+
+- **Instagram @sucupirapoderoso:** bio, WhatsApp (47) 99751-8673, rótulo (30 cápsulas de 500 mg; sucupira, cálcio e canela-de-velho), modo de uso, formas de pagamento, envio pelos Correios, promoção de Black Friday, depoimento de cliente e as imagens do produto.
+
+## O que ficou de fora de propósito
+
+Os posts da marca dizem que o produto é "eficaz contra" artrite, artrose, gota, fibromialgia etc., que é "antitumoral" e que "não tem contraindicações".
+Suplementos não podem anunciar tratamento de doenças (regras da ANVISA), e dizer "sem contraindicações" pode levar alguém a usar sem orientação.
+Por isso o site descreve o produto e os ingredientes sem prometer efeito sobre doenças e traz um aviso para consultar um profissional de saúde.
+
+Alguns posts citam "colágeno tipo 2", mas o rótulo mostra só sucupira, cálcio e canela-de-velho. O site segue o rótulo.
+
+## Antes de publicar
+
+1. Abra a loja na Nuvemshop (tirar a senha de "loja em construção"). Enquanto ela estiver fechada, o link de checkout cai na página de senha.
+2. Confira se as formas de pagamento da Nuvemshop batem com `payment` (cartão em até 12x, débito e PIX) e se o desconto da Black Friday está configurado lá.
+3. Troque `https://SEU-DOMINIO.com.br` pelo domínio real em `index.html`, `robots.txt` e `sitemap.xml`. No `index.html`, descomente também as linhas `canonical` e `og:url`.
+
+Envie tudo para a hospedagem, exceto `_originais/` e `.claude/`.
