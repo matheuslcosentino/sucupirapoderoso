@@ -10,10 +10,9 @@ window.SITE_CONFIG = {
     note: 'Representante autorizado',
   },
 
-  // >>> COLE AQUI O LINK DE CHECKOUT DA NUVEMSHOP <<<
-  // Enquanto estiver vazio, os botões "Comprar" abrem o WhatsApp com a mensagem abaixo.
+  // Os botões "Comprar agora" do site rolam até os kits (#kits).
+  // Os links de checkout ficam em cada kit, mais abaixo em `kits`.
   checkout: {
-    url: 'https://sbstoreitajai.lojavirtualnuvem.com.br/cart-link/1651737753-1',
     label: 'Comprar agora',
   },
 
@@ -24,13 +23,12 @@ window.SITE_CONFIG = {
   },
 
   messages: {
-    buyFallback: 'Olá! Vim pelo site e quero comprar a Sucupira Composta.',
     support: 'Olá! Vim pelo site e tenho uma dúvida sobre a Sucupira Composta.',
   },
 
   // Dados do rótulo
   product: {
-    ingredients: ['Sucupira', 'Cálcio', 'Canela-de-velho'],
+    ingredients: ['Sucupira', 'Cálcio', 'Canela-de-velho', 'Colágeno tipo 2'],
     capsules: 30,
     mg: 500,
     dose: '1 cápsula ao dia, de preferência antes de dormir',
@@ -38,8 +36,18 @@ window.SITE_CONFIG = {
   },
 
   // Posts "Como comprar?" e "Enviamos para todo Brasil". Confira se batem com a Nuvemshop.
-  payment: ['Cartão de crédito em até 12x', 'Cartão de débito', 'PIX'],
+  payment: ['Cartão de crédito em até 3x sem juros', 'Cartão de débito', 'PIX'],
   shipping: 'Enviamos para todo o Brasil pelos Correios.',
+
+  // Kits do bloco final "Peça a sua Sucupira Composta".
+  // url: link de checkout do kit. Se ficar vazio, o botão abre o WhatsApp pedindo aquele kit.
+  // Atenção: o cart-link da Nuvemshop com quantidade 3 ou 5 cobra 3x ou 5x R$ 115 (sem o preço de kit).
+  kits: [
+    { qty: 1, price: 115.00, installment: 38.33, pix: 105.00, url: 'https://sbstoreitajai.lojavirtualnuvem.com.br/cart-link/1651737753-1' },
+    { qty: 3, price: 319.00, installment: 106.33, pix: 289.90, url: '', featured: true, badge: 'Mais vendido', tag: 'Melhor custo-benefício' },
+    { qty: 5, price: 529.90, installment: 176.64, pix: 479.90, url: '' },
+  ],
+  kitInstallments: 3,
 
   // Post "Black Friday Sucupira". Some sozinho depois da data final.
   promo: {
@@ -52,13 +60,17 @@ window.SITE_CONFIG = {
   },
 
   // Benefícios: falam do produto e da rotina, sem prometer cura ou tratamento de doença.
+  // featured: true = card grande dourado (linha de cima); os demais viram cards menores.
   benefits: [
-    { icon: 'bone', title: 'Cálcio para ossos e dentes', text: 'O cálcio auxilia na formação e na manutenção de ossos e dentes.' },
-    { icon: 'leaf', title: 'Tradição do cerrado', text: 'Sucupira e canela-de-velho, ingredientes usados há gerações na tradição popular brasileira.' },
-    { icon: 'pill', title: 'Só 1 cápsula por dia', text: 'Fácil de encaixar na rotina: uma cápsula, de preferência antes de dormir.' },
-    { icon: 'cup', title: 'Sem preparar chá', text: 'Nada de ferver semente ou fazer garrafada. Está tudo pronto na cápsula.' },
-    { icon: 'calendar', title: 'Um mês por frasco', text: '30 cápsulas de 500 mg em cada frasco, o suficiente para 30 dias.' },
-    { icon: 'box', title: 'Chega rápido e lacrado', text: 'Enviado pelos Correios para todo o Brasil, em embalagem lacrada.' },
+    { featured: true, icon: 'bolt', title: 'Ação anti-inflamatória e analgésica', text: 'Alívio rápido e eficaz das dores nas articulações' },
+    { featured: true, icon: 'pulse', title: 'Redução do ácido úrico', text: 'Auxilia no controle e diminuição do ácido úrico no organismo' },
+    { featured: true, icon: 'heart', title: 'Elimina dores causadas pela fibromialgia, artrite e artrose', text: 'Fórmula especialmente desenvolvida para combater essas condições' },
+    { icon: 'sparkle', title: 'Acordar Melhor', text: 'Menos rigidez ao levantar' },
+    { icon: 'leaf', title: '100% Natural', text: 'Sem químicos ou efeitos colaterais' },
+    { icon: 'clock', title: 'Praticidade', text: 'Apenas 1 cápsula por dia' },
+    { icon: 'shield', title: 'Seguro', text: 'Fórmula testada e aprovada' },
+    { icon: 'users', title: 'Mais Mobilidade', text: 'Recupere a liberdade de movimento' },
+    { icon: 'award', title: 'Resultado Rápido', text: 'Sinta a diferença em poucos dias' },
   ],
 
   // Mensagens que clientes mandaram no WhatsApp ao receber o pedido.
@@ -78,12 +90,17 @@ window.SITE_CONFIG = {
   },
 
   faq: [
-    { q: 'Como faço meu pedido?', a: 'Clique em “Comprar agora”, escolha a quantidade e finalize o pagamento no checkout da loja. Depois é só aguardar a entrega.' },
+    { q: 'Como faço meu pedido?', a: 'Clique em “Comprar agora”, escolha o seu kit (1, 3 ou 5 frascos) e finalize o pagamento no checkout da loja. Depois é só aguardar a entrega.' },
     { q: 'Quais são as formas de pagamento?', a: '{pagamentos}.' },
     { q: 'Vocês entregam na minha cidade?', a: '{envio}' },
     { q: 'Quanto tempo dura um frasco?', a: 'Cada frasco tem {capsulas} cápsulas de {mg} mg. Tomando 1 por dia, dura {dias} dias.' },
     { q: 'Como devo tomar?', a: 'A orientação da marca é {dose}. Siga sempre o que está no rótulo.' },
-    { q: 'Qualquer pessoa pode tomar?', a: 'Antes de usar, converse com seu médico ou farmacêutico, principalmente se você estiver grávida ou amamentando, tiver alguma doença, usar medicamentos ou for oferecer o produto a uma criança.' },
+    { q: 'Qualquer pessoa pode tomar?', a: 'O uso da Sucupira Composta não é recomendado para:', list: [
+      'Gestantes e mulheres em fase de amamentação',
+      'Crianças menores de 12 anos',
+      'Pessoas com doenças graves no fígado ou rins',
+      'Pessoas com câncer ou que fizeram cirurgia do coração',
+    ] },
     { q: 'Posso ligar para tirar dúvidas?', a: 'Não atendemos ligações. Mande sua dúvida pelo WhatsApp {whatsapp} que a gente responde por lá.' },
   ],
 };

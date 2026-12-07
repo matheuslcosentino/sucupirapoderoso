@@ -17,9 +17,9 @@ Para ver com animações num PC que está com "efeitos de animação" desligados
 
 Tudo fica em `assets/js/config.js`:
 
-- **`checkout.url`:** link de checkout da Nuvemshop, usado em todos os botões "Comprar agora". Se ficar vazio, os botões passam a abrir o WhatsApp com uma mensagem pronta.
+- **`kits`:** os 3 kits do bloco final (quantidade, preços e `url` de checkout de cada um). Só os botões dos kits vão para o checkout; os "Comprar agora" do resto do site rolam até os kits. Kit com `url` vazia abre o WhatsApp pedindo aquele kit.
 - **`promo`:** faixa da Black Friday com contagem regressiva. Ela aparece só entre `start` e `end` e some sozinha depois.
-- **`benefits`:** os 6 cards de benefícios. Eles falam do produto e da rotina, sem prometer tratamento ou cura.
+- **`benefits`:** os cards de benefícios. Os marcados com `featured: true` viram os 3 cards grandes dourados; os demais viram os cards menores logo abaixo. O ícone é o id de um `<symbol>` do `index.html` sem o prefixo `i-`.
 - **`feedbacks`:** mensagens de clientes (primeiro nome, cidade, texto e foto opcional). Para incluir um novo, recorte a foto sem etiqueta de envio nem foto de perfil e salve em `assets/img/clientes/`.
 - Também ficam lá: WhatsApp de atendimento, dados do rótulo, formas de pagamento, envio e FAQ.
 
@@ -41,12 +41,12 @@ Os posts da marca dizem que o produto é "eficaz contra" artrite, artrose, gota,
 Suplementos não podem anunciar tratamento de doenças (regras da ANVISA), e dizer "sem contraindicações" pode levar alguém a usar sem orientação.
 Por isso o site descreve o produto e os ingredientes sem prometer efeito sobre doenças e traz um aviso para consultar um profissional de saúde.
 
-Alguns posts citam "colágeno tipo 2", mas o rótulo mostra só sucupira, cálcio e canela-de-velho. O site segue o rótulo.
+Alguns posts citam "colágeno tipo 2", mas o rótulo mostra só sucupira, cálcio e canela-de-velho. Por pedido do dono, o site lista os 4 ingredientes, com o colágeno tipo 2.
 
 ## Antes de publicar
 
 1. Abra a loja na Nuvemshop (tirar a senha de "loja em construção"). Enquanto ela estiver fechada, o link de checkout cai na página de senha.
-2. Confira se as formas de pagamento da Nuvemshop batem com `payment` (cartão em até 12x, débito e PIX) e se o desconto da Black Friday está configurado lá.
+2. Confira se as formas de pagamento da Nuvemshop batem com `payment` (cartão em até 3x sem juros, débito e PIX) e se o desconto da Black Friday está configurado lá.
 3. Domínio atual: `https://sucupirapoderoso.vercel.app`. Se mudar, troque em `index.html` (meta tags e JSON-LD), `robots.txt` e `sitemap.xml`. A imagem de prévia do WhatsApp (`assets/img/og-image.jpg`) usa esse endereço.
 
 Envie tudo para a hospedagem, exceto `_originais/` e `.claude/`.

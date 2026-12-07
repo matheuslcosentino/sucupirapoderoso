@@ -14,15 +14,43 @@
 
   /* ---------- links ---------- */
   var wa = function (msg) { return 'https://wa.me/' + C.contact.whatsapp.number + '?text=' + encodeURIComponent(msg); };
-  var checkout = (C.checkout.url || '').trim();
-  $$('[data-buy]').forEach(function (a) {
-    if (checkout) { a.href = checkout; a.removeAttribute('target'); }
-    else { a.href = wa(C.messages.buyFallback); a.target = '_blank'; a.rel = 'noopener'; }
-  });
+  // "Comprar agora" leva até os kits; só os botões dos kits vão para o checkout.
+  $$('[data-buy]').forEach(function (a) { a.href = '#kits'; a.removeAttribute('target'); });
   $$('[data-buy-label]').forEach(function (el) { if (!el.closest('.buybar')) el.textContent = C.checkout.label; });
   $$('[data-wa-support]').forEach(function (a) { a.href = wa(C.messages.support); });
   $$('[data-wa-display]').forEach(function (el) { el.textContent = C.contact.whatsapp.display; });
   $$('[data-instagram]').forEach(function (a) { a.href = C.contact.instagram.url; if (!a.textContent.trim()) a.textContent = 'Instagram ' + C.contact.instagram.handle; });
+
+  /* ---------- kits ---------- */
+  var brl = function (n) { return n.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var kitsEl = $('[data-render="kits"]');
+  if (kitsEl && C.kits) {
+    var base = C.kits[0];
+    kitsEl.innerHTML = C.kits.map(function (k) {
+      var name = k.qty + (k.qty > 1 ? ' Frascos' : ' Frasco');
+      var href = (k.url || '').trim() || wa('Olá! Vim pelo site e quero o kit de ' + name.toLowerCase() + ' (R$ ' + brl(k.price) + ' em ' + C.kitInstallments + 'x ou R$ ' + brl(k.pix) + ' no PIX).');
+      var ext = (k.url || '').trim() ? '' : ' target="_blank" rel="noopener"';
+      var pack = '';
+      for (var i = 0; i < k.qty; i++) {
+        var o = i - (k.qty - 1) / 2, a = Math.abs(o);
+        pack += '<img src="assets/img/fotos/produto.webp" alt="" loading="lazy" style="--x:' + (o * (k.qty > 3 ? 30 : 42)) + 'px;--r:' + (o * 6) + 'deg;--s:' + (1 - a * .1) + ';z-index:' + (10 - a * 2) + '">';
+      }
+      var save = k.qty > 1 ? base.price * k.qty - k.price : 0;
+      return '<li class="kit' + (k.featured ? ' kit--featured' : '') + '">' +
+        (k.badge ? '<span class="kit__badge">★ ' + esc(k.badge) + ' ★</span>' : '') +
+        '<h3 class="kit__name">' + name + '</h3>' +
+        '<p class="kit__days">' + (k.qty * C.product.days) + ' dias de tratamento</p>' +
+        '<div class="kit__pack" role="img" aria-label="' + name + ' de Sucupira Composta">' + pack + '</div>' +
+        '<p class="kit__inst">' + C.kitInstallments + 'x sem juros de</p>' +
+        '<p class="kit__price"><small>R$</small>' + brl(k.installment) + '</p>' +
+        '<p class="kit__total">Total no cartão R$ ' + brl(k.price) + '</p>' +
+        '<p class="kit__pix">ou <b>R$ ' + brl(k.pix) + '</b> no PIX</p>' +
+        (save > 0 ? '<span class="kit__save">Economize R$ ' + brl(save) + '</span>' : '') +
+        (k.tag ? '<span class="kit__tag">' + esc(k.tag) + '</span>' : '') +
+        '<a class="btn ' + (k.featured ? 'btn--gold' : 'btn--light') + ' kit__btn" href="' + esc(href) + '"' + ext + '><svg aria-hidden="true"><use href="#i-cart"/></svg>Comprar ' + (k.qty > 1 ? 'kit' : 'agora') + '</a>' +
+        '</li>';
+    }).join('');
+  }
 
   /* ---------- dados do produto ---------- */
   var P = C.product;
@@ -54,10 +82,14 @@
   if (pay) pay.innerHTML = C.payment.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '<li>Correios para todo o Brasil</li>';
 
   /* ---------- benefícios ---------- */
-  var ben = $('[data-render="benefits"]');
-  if (ben) ben.innerHTML = (C.benefits || []).map(function (b) {
-    return '<li data-anim><span class="benefits__icon"><svg aria-hidden="true"><use href="#i-' + esc(b.icon) + '"/></svg></span><h3>' + esc(b.title) + '</h3><p>' + esc(b.text) + '</p></li>';
-  }).join('');
+  // o hover fica no .ben-card interno: o GSAP escreve transform inline no <li data-anim>
+  function benItem(b, cls) {
+    return '<li data-anim><div class="' + cls + '"><span class="' + cls + '__icon"><svg aria-hidden="true"><use href="#i-' + esc(b.icon) + '"/></svg></span>' +
+      '<div class="' + cls + '__body"><h3>' + esc(b.title) + '</h3><p>' + esc(b.text) + '</p></div></div></li>';
+  }
+  var B = C.benefits || [], benTop = $('[data-render="benefits-top"]'), benMini = $('[data-render="benefits-mini"]');
+  if (benTop) benTop.innerHTML = B.filter(function (b) { return b.featured; }).map(function (b) { return benItem(b, 'ben-card'); }).join('');
+  if (benMini) benMini.innerHTML = B.filter(function (b) { return !b.featured; }).map(function (b) { return benItem(b, 'ben-mini'); }).join('');
 
   /* ---------- feedbacks ---------- */
   var F = C.feedbacks, fSec = $('[data-feedbacks]'), feed = $('[data-render="feedbacks"]');
@@ -84,11 +116,12 @@
   var fill = function (s) { return s.replace(/\{[a-z]+\}/g, function (t) { return t in tokens ? tokens[t] : t; }); };
   var faq = $('[data-render="faq"]');
   if (faq) {
-    var items = C.faq.map(function (f) { return { q: f.q, a: fill(f.a) }; });
-    faq.innerHTML = items.map(function (f, i) { return '<details data-anim' + (i === 0 ? ' open' : '') + '><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>'; }).join('');
+    var items = C.faq.map(function (f) { return { q: f.q, a: fill(f.a), list: f.list }; });
+    faq.innerHTML = items.map(function (f, i) { return '<details data-anim' + (i === 0 ? ' open' : '') + '><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p>' +
+      (f.list ? '<ul class="faq__list">' + f.list.map(function (li) { return '<li>' + esc(li) + '</li>'; }).join('') + '</ul>' : '') + '</details>'; }).join('');
     var ld = document.createElement('script');
     ld.type = 'application/ld+json';
-    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(function (f) { return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }; }) });
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items.map(function (f) { return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.list ? f.a + ' ' + f.list.join('; ') + '.' : f.a } }; }) });
     document.head.appendChild(ld);
   }
 
@@ -143,7 +176,11 @@
         var el = $(id);
         if (!el) return;
         e.preventDefault();
-        lenis.scrollTo(el, { offset: -parseInt(getComputedStyle(root).getPropertyValue('--nav-h'), 10) - 8 });
+        var off = -parseInt(getComputedStyle(root).getPropertyValue('--nav-h'), 10) - 8;
+        // imagens que carregam no caminho mudam a altura da página: ao terminar, corrige o destino
+        lenis.scrollTo(el, { offset: off, onComplete: function () {
+          if (Math.abs(el.getBoundingClientRect().top + off) > 4) lenis.scrollTo(el, { offset: off, duration: .6 });
+        } });
       });
     });
   }
