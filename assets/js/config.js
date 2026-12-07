@@ -41,11 +41,11 @@ window.SITE_CONFIG = {
 
   // Kits do bloco final "Peça a sua Sucupira Composta".
   // url: link de checkout do kit. Se ficar vazio, o botão abre o WhatsApp pedindo aquele kit.
-  // Atenção: o cart-link da Nuvemshop com quantidade 3 ou 5 cobra 3x ou 5x R$ 115 (sem o preço de kit).
+  // Cada kit é um produto próprio na Nuvemshop; confira se o preço lá bate com o daqui.
   kits: [
     { qty: 1, price: 115.00, installment: 38.33, pix: 105.00, url: 'https://sbstoreitajai.lojavirtualnuvem.com.br/cart-link/1651737753-1' },
-    { qty: 3, price: 319.00, installment: 106.33, pix: 289.90, url: '', featured: true, badge: 'Mais vendido', tag: 'Melhor custo-benefício' },
-    { qty: 5, price: 529.90, installment: 176.64, pix: 479.90, url: '' },
+    { qty: 3, price: 319.00, installment: 106.33, pix: 289.90, url: 'https://sbstoreitajai.lojavirtualnuvem.com.br/cart-link/1655416533-1', featured: true, badge: 'Mais vendido', tag: 'Melhor custo-benefício' },
+    { qty: 5, price: 529.90, installment: 176.64, pix: 479.90, url: 'https://sbstoreitajai.lojavirtualnuvem.com.br/cart-link/1655418433-1' },
   ],
   kitInstallments: 3,
 
