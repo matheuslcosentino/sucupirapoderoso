@@ -91,8 +91,8 @@ em { font-style: italic; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; padding: clamp(1.5rem, 4vw, 3rem) 0 clamp(3.5rem, 7vw, 6rem); overflow: hidden; background: radial-gradient(1100px 600px at 85% 20%, var(--cream-2), transparent 60%), radial-gradient(800px 500px at 0% 100%, #f3e6cf, transparent 60%), var(--paper); }
-.hero__grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: clamp(2rem, 5vw, 4.5rem); }
-.hero__title { font-size: clamp(2.2rem, 4.5vw, 4.4rem); font-weight: 800; letter-spacing: -.02em; }
+.hero__grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.12fr .88fr; align-items: center; gap: clamp(2rem, 5vw, 4.5rem); }
+.hero__title { font-size: clamp(2.2rem, 3.6vw, 3.3rem); font-weight: 800; letter-spacing: -.02em; }
 .hero__title .line { display: block; overflow: hidden; padding-bottom: .08em; }
 .hero__title .line > span { display: inline-block; white-space: nowrap; }
 .hero__title em { color: var(--red-2); font-weight: 500; }
@@ -128,7 +128,7 @@ em { font-style: italic; }
 .hero__chips { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin-top: 1.8rem; color: var(--green); font-weight: 700; font-size: .95rem; }
 .hero__chips li { display: inline-flex; align-items: center; gap: .5rem; }
 .hero__chips svg { width: 22px; height: 22px; color: var(--red); }
-.hero__visual { position: relative; justify-self: center; width: min(100%, 470px); }
+.hero__visual { position: relative; justify-self: center; width: min(100%, 500px); }
 .arch { position: relative; aspect-ratio: 9 / 10.6; border-radius: 999px 999px var(--r-lg) var(--r-lg); overflow: hidden; background: var(--cream-2); box-shadow: var(--shadow), 0 0 0 10px #fff, 0 0 0 11px var(--line); }
 .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .badge-round { position: absolute; left: -26px; top: 18%; display: grid; place-items: center; align-content: center; width: 124px; height: 124px; border-radius: 50%; background: var(--red); color: #fff; text-align: center; box-shadow: var(--shadow), inset 0 0 0 4px var(--gold); transform: rotate(-8deg); }
